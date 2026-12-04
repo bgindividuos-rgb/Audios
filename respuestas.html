@@ -590,6 +590,7 @@
             if (!actividad) return false;
             return actividad.includes("responderías") ||
                    actividad.includes("Creación de Speech para Objeciones") ||
+                   actividad.includes("falta preguntar") ||
                    actividad.includes("Tipificaciones") ||
                    actividad.includes("Investigá al cliente");
         }
@@ -645,7 +646,7 @@
 
             poblarSelectActividades('sistemas', ["Investigá al cliente", "Planes de pago"]);
             poblarSelectActividades('proc', ["Herramientas de cobranza", "Validación de Identidad", "Planes de Pago (Paso a Paso)", "Tipificaciones"]);
-            poblarSelectActividades('gestion', ["Auditá la gestión", "responderías", "camino", "Caso", "Objeciones", "Semáforo"]);
+            poblarSelectActividades('gestion', ["Auditá la gestión", "responderías", "camino", "Caso", "Objeciones", "falta preguntar", "Semáforo"]);
 
             renderizarResumenGeneral();
             renderizarVisualCategoria('sistemas');
@@ -853,6 +854,16 @@
                 }).join('\n');
             }
 
+            if (actividad.includes("falta preguntar")) {
+                return lineas.map(l => {
+                    if (l.trim().startsWith("- ") && idxNota < notas.length) {
+                        let base = limpiarEtiquetaNota(l);
+                        return `  ${base} [Nota: ${notas[idxNota++]} pts]`;
+                    }
+                    return l;
+                }).join('\n');
+            }
+
             if (actividad.includes("responderías")) {
                 return lineas.map(l => {
                     if (l.trim().startsWith("• Caso ") && idxNota < notas.length) {
@@ -878,7 +889,7 @@
 
         function renderizarVisualCategoria(cat) {
             let keywords = cat === 'sistemas' ? ["Investigá al cliente", "Planes de pago"] :
-                           (cat === 'proc' ? ["Herramientas de cobranza", "Validación de Identidad", "Planes de Pago (Paso a Paso)", "Tipificaciones"] : ["Auditá la gestión", "responderías", "camino", "Caso", "Objeciones", "Semáforo"]);
+                           (cat === 'proc' ? ["Herramientas de cobranza", "Validación de Identidad", "Planes de Pago (Paso a Paso)", "Tipificaciones"] : ["Auditá la gestión", "responderías", "camino", "Caso", "Objeciones", "falta preguntar", "Semáforo"]);
 
             let selActElem = document.getElementById(`sel-act-${cat}`);
             let selAsesorElem = document.getElementById(`sel-asesor-${cat}`);
@@ -1071,6 +1082,55 @@
                                 ${htmlItemsUnificados}
                             </div>
                         `;
+                    });
+                    contenidoHtml += `</div>`;
+
+                } else if(r.actividad.includes("falta preguntar")) {
+                    let bloquesCasos = [];
+                    let casoActual = null;
+
+                    lineas.forEach(linea => {
+                        let trimL = linea.trim();
+                        if (trimL.startsWith("[Caso ") && trimL.endsWith("]")) {
+                            casoActual = {
+                                titulo: trimL.slice(1, -1).trim(),
+                                items: []
+                            };
+                            bloquesCasos.push(casoActual);
+                        } else if (trimL.startsWith("-")) {
+                            if (!casoActual) {
+                                casoActual = { titulo: "Caso", items: [] };
+                                bloquesCasos.push(casoActual);
+                            }
+                            casoActual.items.push(trimL.replace(/^-\s*/, "").trim());
+                        } else if (casoActual && casoActual.items.length > 0) {
+                            let idxUltimo = casoActual.items.length - 1;
+                            casoActual.items[idxUltimo] += " " + trimL;
+                        }
+                    });
+
+                    contenidoHtml = `<div style="display:flex; flex-direction:column; gap:18px;">`;
+                    bloquesCasos.forEach(caso => {
+                        contenidoHtml += `
+                            <div style="background:#FFFBF8; border:1.5px solid #FFD0B5; border-radius:14px; padding:18px;">
+                                <div style="font-size:14.5px; font-weight:800; color:var(--galicia-dark-orange); margin-bottom:12px;">📂 ${caso.titulo}</div>
+                                <div style="display:flex; flex-direction:column; gap:10px;">
+                        `;
+                        caso.items.forEach(itemStr => {
+                            let notaItem = extraerNotaItem(itemStr);
+                            let limpio = limpiarEtiquetaNota(itemStr);
+                            let idx = contadorItemsCalificables++;
+
+                            contenidoHtml += `
+                                <div style="background:var(--white); padding:14px 18px; border-radius:12px; font-size:13.5px; border:1.5px solid var(--border-color); border-left:5px solid var(--galicia-orange); box-shadow: 0 2px 6px rgba(0,0,0,0.01);">
+                                    <div class="grading-item-row">
+                                        <span style="flex:1; color:var(--text-main); font-weight:600; line-height:1.5;">❓ ${limpio}</span>
+                                        ${crearInputCalificacionHTML(cardId, idx, notaItem)}
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        contenidoHtml += `</div></div>`;
                     });
                     contenidoHtml += `</div>`;
 
