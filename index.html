@@ -925,11 +925,11 @@
                                 <div>
                                     <div style="font-size: 32px; margin-bottom: 12px;">🎧</div>
                                     <h3 style="color: #E96151; font-size: 18px; margin-bottom: 8px;">Calidad de la Gestión</h3>
-                                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Auditoría de llamadas, manejo de objeciones, reconducción y role play.</p>
+                                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">Auditoría de llamadas, manejo de objeciones, indagación, reconducción y role play.</p>
                                 </div>
                                 <div>
                                     <div class="precision-info">
-                                        <span id="val-gestion-det">0 / 5 Actividades</span>
+                                        <span id="val-gestion-det">0 / 6 Actividades</span>
                                         <span id="val-gestion-txt" style="color: #E96151;">0%</span>
                                     </div>
                                     <div class="precision-bar-bg">
@@ -980,7 +980,7 @@
                             <div class="category-card" onclick="abrirCategoria('gestion')">
                                 <div style="font-size: 36px; margin-bottom: 12px;">🎧</div>
                                 <h3 style="color: #E96151; font-size: 20px; margin-bottom: 8px;">Calidad de la Gestión</h3>
-                                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">5 actividades prácticas enfocadas en escucha activa, empatía, objeciones y cierre.</p>
+                                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">6 actividades prácticas enfocadas en escucha activa, indagación, empatía, objeciones y cierre.</p>
                                 <button class="btn-galicia" style="background: linear-gradient(135deg, #E96151 0%, #C53030 100%);">Ingresar al Módulo ➡️</button>
                             </div>
 
@@ -1107,6 +1107,24 @@
                             <div id="feedback-act4-container" class="feedback-card" style="display:none;">
                                 <h4>💡 Resultado de Creación de Speeches</h4>
                                 <div id="feedback-act4-content" style="font-size: 14px; color: var(--text-main); line-height: 1.6;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVIDAD 5: ¿QUÉ ME FALTA PREGUNTAR? (CALIDAD) -->
+                    <div id="sec-activity-5" class="section-view" style="display: none;">
+                        <div class="card-container">
+                            <button class="btn-galicia" style="width: auto; padding: 8px 16px; margin-bottom: 15px; background:transparent; color:var(--text-main); border:1px solid var(--border-color); box-shadow:none;" onclick="abrirCategoria('gestion')">⬅️ Volver a Actividades</button>
+                            <h2>❓ Actividad 5: ¿Qué me falta preguntar?</h2>
+                            <p style="font-style:italic; color:var(--text-muted); margin: 10px 0 20px 0; font-size:13px;"><b>Consigna:</b> Se presentarán diferentes situaciones de clientes que se comunican con el sector de cobranzas con información inicial limitada. Identificá qué información falta y formulá las preguntas necesarias antes de realizar un ofrecimiento. <b>Debés responder todas las preguntas obligatoriamente para dar por completa la actividad.</b></p>
+                            
+                            <div id="act5-form-container"></div>
+
+                            <button id="btn-finalizar-act5" class="btn-galicia" onclick="finalizarActividad5()">🎯 Finalizar y Enviar Respuestas</button>
+
+                            <div id="feedback-act5-container" class="feedback-card" style="display:none;">
+                                <h4>💡 Resultado de Actividad 5: ¿Qué me falta preguntar?</h4>
+                                <div id="feedback-act5-content" style="font-size: 14px; color: var(--text-main); line-height: 1.6;"></div>
                             </div>
                         </div>
                     </div>
@@ -1328,7 +1346,7 @@
                     <div id="sec-results" class="section-view" style="display: none;">
                         <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
                             <div>
-                                <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 6px;">🔍 Filtrar por Asesor:</label>
+                                <label id="filter-advisor-label" style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 6px;">🔍 Filtrar por Asesor:</label>
                                 <select id="filter-advisor" class="form-control" style="min-width: 300px;" onchange="renderizarAnalytics()">
                                     <option value="ALL">🌟 Ver Resultados Globales (Todo el Equipo)</option>
                                 </select>
@@ -1360,7 +1378,7 @@
                                     <div class="precision-bar-container">
                                         <div class="precision-info">
                                             <span>🎧 Calidad de la Gestión</span>
-                                            <span id="stat-cat-gestion">0 / 5</span>
+                                            <span id="stat-cat-gestion">0 / 6</span>
                                         </div>
                                         <div class="precision-bar-bg">
                                             <div class="precision-bar-fill" id="bar-cat-gestion" style="width: 0%; background: #E96151;"></div>
@@ -1598,6 +1616,45 @@
             "8. “Cuando tenga plata, pago”.",
             "9. \"Yo ya pagué y me siguen reclamando”.",
             "10. “No voy a poner plata si igual voy a seguir debiendo”."
+        ];
+
+        const casosActividad5 = [
+            {
+                titulo: "Caso 1. El cliente que no llega a fin de mes",
+                descripcion: "El cliente tiene una deuda de tarjeta de crédito Visa de $850.000 hace 28 días y manifiesta: <i>\"Este mes se me complicó bastante, cobré menos de lo habitual y no llego a cubrir el total. El mes que viene espero estar mejor.\"</i>",
+                preguntas: [
+                    { texto: "1- ¿Qué información falta?", hint: "Sugerir preguntas necesarias" },
+                    { texto: "2- ¿Qué información sería indispensable para determinar su capacidad de pago?", hint: "Sugerir preguntas necesarias" },
+                    { texto: "3- ¿Qué riesgo correrías si ofrecieras una herramienta sin obtener esa información?", hint: "Mencionar consecuencias" }
+                ]
+            },
+            {
+                titulo: "Caso 2. El cliente que quiere pagar, pero no puede",
+                descripcion: "El cliente tiene una deuda de $1.400.000 entre tarjeta y préstamo, el producto causante tiene 54 días de mora. Comenta: <i>\"Quiero solucionar esto porque no me gusta tener deudas, pero no tengo plata. Estoy haciendo lo que puedo.\"</i>",
+                preguntas: [
+                    { texto: "1- ¿Qué riesgos correría si ofrecieras una alternativa de cobranzas con solo esa información?", hint: "Mencionar riesgos" },
+                    { texto: "2- ¿Qué preguntas realizarías para conocer sus ingresos?", hint: "Sugerir preguntas necesarias" },
+                    { texto: "3- ¿Qué información determinaría que puedas ofrecer un plan de pagos?", hint: "Sugerir información" }
+                ]
+            },
+            {
+                titulo: "Caso 3. El cliente que ofrece un pago parcial",
+                descripcion: "El cliente tiene una refinanciación con 4 cuotas vencidas por $2.530.012 y ofrece: <i>\"Tengo $300.000 disponibles. Es lo único que puedo pagar por ahora, lo transfiero ya a la caja de ahorro y cóbrense.\"</i>",
+                preguntas: [
+                    { texto: "1- ¿Qué impacto tendría conformarnos solo con ese pago?", hint: "Mencionar impacto" },
+                    { texto: "2- ¿Qué necesitaría conocer para analizar la situación completa del cliente?", hint: "Mencionar preguntas" },
+                    { texto: "3- ¿Cómo podría convencer al cliente de realizar pagos mayores?", hint: "Mencionar sugerencias" }
+                ]
+            },
+            {
+                titulo: "Caso 4. El cliente que rechaza cualquier ofrecimiento",
+                descripcion: "Cliente tiene deuda de $32.015.842 en Visa, Master y préstamo. Se ofrecen planes pero responde: <i>\"No me interesa ningún plan. Ya intenté acomodar mis deudas y terminé pagando muchísimo más. No voy a volver a pasar por lo mismo.\"</i>",
+                preguntas: [
+                    { texto: "1- ¿Qué información falta conocer para volver a presentar una propuesta?", hint: "Mencionar información" },
+                    { texto: "2- ¿Qué beneficios/consecuencias se marcarían para convencer al cliente de que el plan conviene?", hint: "Mencionar puntos" },
+                    { texto: "3- ¿Qué pasaría si no llegamos a un acuerdo?", hint: "Mencionar consecuencias" }
+                ]
+            }
         ];
 
         const tipificacionesPreguntasAct4 = [
@@ -2443,6 +2500,24 @@
                 </div>
             `).join('');
 
+            const act5Container = document.getElementById('act5-form-container');
+            if (act5Container) {
+                act5Container.innerHTML = casosActividad5.map((caso, cIdx) => `
+                    <div style="margin-bottom: 24px; border: 1.5px solid #FFD0B5; padding: 20px; border-radius: 16px; background: #FFFBF8;">
+                        <h3 style="color: var(--galicia-orange); margin-bottom: 10px; font-size: 16px;">📂 ${caso.titulo}</h3>
+                        <div style="background: var(--white); border: 1px solid var(--border-color); padding: 14px 16px; border-radius: 10px; font-size: 13.5px; color: var(--text-main); line-height: 1.5; margin-bottom: 16px;">
+                            ${caso.descripcion}
+                        </div>
+                        ${caso.preguntas.map((preg, pIdx) => `
+                            <div class="activity-item" style="background: var(--white); margin-bottom: 12px;">
+                                <label><b>❓ ${preg.texto}</b> <span style="font-weight: 500; color: var(--text-muted); font-size: 12px;">(${preg.hint})</span></label>
+                                <textarea class="form-control" id="act5_resp_${cIdx}_${pIdx}" placeholder="✍️ Escribí tu respuesta detallada..."></textarea>
+                            </div>
+                        `).join('')}
+                    </div>
+                `).join('');
+            }
+
             const procTipifContainer = document.getElementById('proc-tipif-form-container');
             procTipifContainer.innerHTML = tipificacionesPreguntasAct4.map((pregunta, idx) => `
                 <div class="activity-item">
@@ -2536,12 +2611,25 @@
             usuarioActual = nombre;
             document.getElementById('display-user').innerText = usuarioActual;
 
+            const esStaff = staffAutorizados.includes(usuarioActual);
             const btnRespuestas = document.getElementById('btn-ver-respuestas');
             if (btnRespuestas) {
-                if (staffAutorizados.includes(usuarioActual)) {
-                    btnRespuestas.style.display = 'inline-flex';
+                btnRespuestas.style.display = esStaff ? 'inline-flex' : 'none';
+            }
+
+            const selectFilter = document.getElementById('filter-advisor');
+            const labelFilter = document.getElementById('filter-advisor-label');
+            if (selectFilter) {
+                if (esStaff) {
+                    selectFilter.disabled = false;
+                    selectFilter.innerHTML = '<option value="ALL">🌟 Ver Resultados Globales (Todo el Equipo)</option>';
+                    selectFilter.value = "ALL";
+                    if (labelFilter) labelFilter.innerText = '🔍 Filtrar por Asesor:';
                 } else {
-                    btnRespuestas.style.display = 'none';
+                    selectFilter.innerHTML = `<option value="${usuarioActual}">👤 Mis Resultados (${usuarioActual})</option>`;
+                    selectFilter.value = usuarioActual;
+                    selectFilter.disabled = true;
+                    if (labelFilter) labelFilter.innerText = '👤 Visualizando tus resultados individuales:';
                 }
             }
             
@@ -2609,6 +2697,13 @@
                         <div class="activity-card-inner" onclick="reiniciarFormulariosUI(); abrirSeccionUnica('sec-activity-4', '🗣️ Actividad 4: Creación de Speech para Objeciones')">
                             <div class="card-title" style="color: #E96151; font-size: 20px;">🗣️ Actividad 4: Creación de Speech para Objeciones</div>
                             <div class="card-desc" style="color: var(--text-main);">Construcción de speech modelos para resolver objeciones frecuentes de clientes en mora.</div>
+                        </div>
+                        <div class="activity-status-badge"><span>Estado:</span><span class="status-pill status-pending">Disponible</span></div>
+                    </div>
+                    <div class="activity-card-wrapper">
+                        <div class="activity-card-inner" onclick="reiniciarFormulariosUI(); abrirSeccionUnica('sec-activity-5', '❓ Actividad 5: ¿Qué me falta preguntar?')">
+                            <div class="card-title" style="color: #E96151; font-size: 20px;">❓ Actividad 5: ¿Qué me falta preguntar?</div>
+                            <div class="card-desc" style="color: var(--text-main);">Análisis de casos con información inicial limitada para detectar qué preguntas faltan antes de ofrecer una propuesta.</div>
                         </div>
                         <div class="activity-status-badge"><span>Estado:</span><span class="status-pill status-pending">Disponible</span></div>
                     </div>
@@ -2884,16 +2979,16 @@
         function actualizarProgresosDashboard() {
             let regsAsesor = registrosGlobales.filter(r => r.asesor === usuarioActual);
 
-            let gestionComp = Math.min(regsAsesor.filter(r => r.actividad.includes("Auditá") || r.actividad.includes("responderías") || r.actividad.includes("camino") || r.actividad.includes("Objeciones") || r.actividad.includes("Semáforo")).length, 5);
+            let gestionComp = Math.min(regsAsesor.filter(r => r.actividad.includes("Auditá") || r.actividad.includes("responderías") || r.actividad.includes("camino") || r.actividad.includes("Objeciones") || r.actividad.includes("falta preguntar") || r.actividad.includes("Semáforo")).length, 6);
             let procComp = Math.min(regsAsesor.filter(r => r.actividad.includes("Herramientas de cobranza") || r.actividad.includes("Validación de Identidad") || r.actividad.includes("Planes de Pago (Paso a Paso)") || r.actividad.includes("Tipificaciones")).length, 4);
             let sysComp = Math.min(regsAsesor.filter(r => r.actividad.includes("Investigá") || r.actividad.includes("Planes de pago")).length, 2);
 
-            let pctGestion = Math.round((gestionComp / 5) * 100);
+            let pctGestion = Math.round((gestionComp / 6) * 100);
             let pctProc = Math.round((procComp / 4) * 100);
             let pctSys = Math.round((sysComp / 2) * 100);
 
             document.getElementById('val-gestion-txt').innerText = `${pctGestion}%`;
-            document.getElementById('val-gestion-det').innerText = `${gestionComp} / 5 Actividades`;
+            document.getElementById('val-gestion-det').innerText = `${gestionComp} / 6 Actividades`;
             document.getElementById('bar-gestion').style.width = `${pctGestion}%`;
 
             document.getElementById('val-proc-txt').innerText = `${pctProc}%`;
@@ -3212,6 +3307,34 @@
             alert("🎉 Actividad 4 finalizada. Tus respuestas fueron enviadas para revisión del supervisor.");
         }
 
+        function finalizarActividad5() {
+            let detalleTexto = "";
+
+            for (let cIdx = 0; cIdx < casosActividad5.length; cIdx++) {
+                let caso = casosActividad5[cIdx];
+                detalleTexto += `[${caso.titulo}]\n`;
+
+                for (let pIdx = 0; pIdx < caso.preguntas.length; pIdx++) {
+                    let preg = caso.preguntas[pIdx];
+                    let el = document.getElementById(`act5_resp_${cIdx}_${pIdx}`);
+                    let txt = el ? el.value.trim() : "";
+
+                    if (txt === "") {
+                        alert(`⚠️ Por favor respondé la pregunta ${pIdx + 1} del "${caso.titulo}" antes de finalizar. Todos los campos son obligatorios.`);
+                        if (el) el.focus();
+                        return;
+                    }
+                    detalleTexto += `  - ${preg.texto}: "${txt}"\n`;
+                }
+            }
+
+            registrarResultado("Calidad - Actividad 5: ¿Qué me falta preguntar?", "Pendiente", detalleTexto);
+
+            document.getElementById('feedback-act5-content').innerHTML = `🎉 <b>¡Actividad 5 completada con éxito!</b> Respondiste las 12 preguntas de los 4 casos. Tus respuestas quedaron registradas y pendientes de puntuación por parte del Staff.`;
+            document.getElementById('feedback-act5-container').style.display = 'block';
+            alert("🎉 Actividad 5 finalizada. Tus respuestas fueron enviadas para revisión del Staff.");
+        }
+
         function finalizarProcTipif() {
             let detalleTexto = "";
 
@@ -3364,13 +3487,21 @@
                 .then(data => {
                     if(Array.isArray(data) && data.length > 0) registrosGlobales = data; 
                     
-                    let asesoresParticipantes = [...new Set(registrosGlobales.map(r => r.asesor))];
+                    const esStaff = staffAutorizados.includes(usuarioActual);
                     let select = document.getElementById('filter-advisor');
-                    let valorActual = select.value;
-                    
-                    select.innerHTML = '<option value="ALL">🌟 Ver Resultados Globales (Todo el Equipo)</option>';
-                    asesoresParticipantes.forEach(a => { select.innerHTML += `<option value="${a}">👤 ${a}</option>`; });
-                    select.value = valorActual;
+
+                    if (esStaff) {
+                        let asesoresParticipantes = [...new Set(registrosGlobales.map(r => r.asesor))];
+                        let valorActual = select.value || "ALL";
+                        select.disabled = false;
+                        select.innerHTML = '<option value="ALL">🌟 Ver Resultados Globales (Todo el Equipo)</option>';
+                        asesoresParticipantes.forEach(a => { select.innerHTML += `<option value="${a}">👤 ${a}</option>`; });
+                        select.value = asesoresParticipantes.includes(valorActual) ? valorActual : "ALL";
+                    } else {
+                        select.innerHTML = `<option value="${usuarioActual}">👤 Mis Resultados (${usuarioActual})</option>`;
+                        select.value = usuarioActual;
+                        select.disabled = true;
+                    }
 
                     renderizarAnalytics();
                     actualizarProgresosDashboard();
@@ -3382,14 +3513,15 @@
         }
 
         function renderizarAnalytics() {
-            let filtro = document.getElementById('filter-advisor').value;
+            const esStaff = staffAutorizados.includes(usuarioActual);
+            let filtro = esStaff ? document.getElementById('filter-advisor').value : usuarioActual;
             let filtrados = filtro === "ALL" ? registrosGlobales : registrosGlobales.filter(r => r.asesor === filtro);
 
             document.getElementById('kpi-total').innerText = filtrados.length;
             if(filtrados.length === 0) {
                 document.getElementById('kpi-promedio').innerText = "0 pts";
                 document.getElementById('kpi-estado').innerText = "Sin datos";
-                document.getElementById('stat-cat-gestion').innerText = "0 / 5";
+                document.getElementById('stat-cat-gestion').innerText = "0 / 6";
                 document.getElementById('stat-cat-proc').innerText = "0 / 4";
                 document.getElementById('stat-cat-sistemas').innerText = "0 / 2";
                 document.getElementById('chart-precision-list').innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Sin datos registrados.</p>`;
@@ -3411,12 +3543,12 @@
                 document.getElementById('kpi-estado').innerText = "⏳ EN REVISIÓN";
             }
 
-            let gestionCount = Math.min(filtrados.filter(r => r.actividad.includes("Auditá") || r.actividad.includes("responderías") || r.actividad.includes("camino") || r.actividad.includes("Objeciones") || r.actividad.includes("Semáforo")).length, 5);
+            let gestionCount = Math.min(filtrados.filter(r => r.actividad.includes("Auditá") || r.actividad.includes("responderías") || r.actividad.includes("camino") || r.actividad.includes("Objeciones") || r.actividad.includes("falta preguntar") || r.actividad.includes("Semáforo")).length, 6);
             let procCount = Math.min(filtrados.filter(r => r.actividad.includes("Herramientas de cobranza") || r.actividad.includes("Validación de Identidad") || r.actividad.includes("Planes de Pago (Paso a Paso)") || r.actividad.includes("Tipificaciones")).length, 4);
             let sysCount = Math.min(filtrados.filter(r => r.actividad.includes("Investigá") || r.actividad.includes("Planes de pago")).length, 2);
 
-            document.getElementById('stat-cat-gestion').innerText = `${gestionCount} / 5`;
-            document.getElementById('bar-cat-gestion').style.width = `${Math.min((gestionCount/5)*100, 100)}%`;
+            document.getElementById('stat-cat-gestion').innerText = `${gestionCount} / 6`;
+            document.getElementById('bar-cat-gestion').style.width = `${Math.min((gestionCount/6)*100, 100)}%`;
 
             document.getElementById('stat-cat-proc').innerText = `${procCount} / 4`;
             document.getElementById('bar-cat-proc').style.width = `${Math.min((procCount/4)*100, 100)}%`;
@@ -3425,7 +3557,7 @@
             document.getElementById('bar-cat-sistemas').style.width = `${Math.min((sysCount/2)*100, 100)}%`;
 
             const listadoActividades = [
-                "Auditá la gestión", "Actividad 2: ¿Qué responderías?", "Elegí el camino correcto", "Creación de Speech para Objeciones", "Semáforo de Gestión", "Caso 1", "Caso 2", "Caso 3",
+                "Auditá la gestión", "Actividad 2: ¿Qué responderías?", "Elegí el camino correcto", "Creación de Speech para Objeciones", "Actividad 5: ¿Qué me falta preguntar?", "Semáforo de Gestión", "Caso 1", "Caso 2", "Caso 3",
                 "Herramientas de cobranza", "Validación de Identidad", "Planes de Pago (Paso a Paso)", "Tipificaciones y procedimientos", "Investigá al cliente", "Planes de pago"
             ];
 
