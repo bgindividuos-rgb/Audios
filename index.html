@@ -467,7 +467,7 @@
             font-size: 16px;
         }
 
-        /* CASO PRÁCTICO ACT 3 */
+        /* CASO PRÁCTICO ACT 3 & ACT 6 */
         .step-option-card {
             background: var(--white);
             border: 1.5px solid var(--border-color);
@@ -497,6 +497,67 @@
             background: #FEE2E2;
             color: #991B1B;
             font-weight: 700;
+        }
+
+        .step-option-card.locked-option {
+            cursor: default;
+            opacity: 0.72;
+        }
+
+        .step-option-card.locked-option:hover {
+            border-color: var(--border-color);
+            background: var(--white);
+        }
+
+        .step-option-card.selected-correct.locked-option,
+        .step-option-card.selected-incorrect.locked-option {
+            opacity: 1;
+        }
+
+        .tool-case-card {
+            background: var(--white);
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+        }
+
+        .tool-case-card.active-case {
+            border-color: var(--galicia-orange);
+            box-shadow: 0 8px 22px rgba(255, 102, 0, 0.1);
+        }
+
+        .tool-case-situation {
+            background: var(--bg-light);
+            border-left: 4px solid var(--galicia-orange);
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: var(--text-main);
+            margin-bottom: 14px;
+        }
+
+        .tool-fundamento-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+
+        .tool-fundamento-ok {
+            background: #ECFDF5;
+            border: 1.5px solid #10B981;
+            color: #065F46;
+        }
+
+        .tool-fundamento-err {
+            background: #FEF2F2;
+            border: 1.5px solid #EF4444;
+            color: #991B1B;
         }
 
         /* MATRIZ DRAG & DROP */
@@ -929,7 +990,7 @@
                                 </div>
                                 <div>
                                     <div class="precision-info">
-                                        <span id="val-gestion-det">0 / 6 Actividades</span>
+                                        <span id="val-gestion-det">0 / 7 Actividades</span>
                                         <span id="val-gestion-txt" style="color: #E96151;">0%</span>
                                     </div>
                                     <div class="precision-bar-bg">
@@ -980,7 +1041,7 @@
                             <div class="category-card" onclick="abrirCategoria('gestion')">
                                 <div style="font-size: 36px; margin-bottom: 12px;">🎧</div>
                                 <h3 style="color: #E96151; font-size: 20px; margin-bottom: 8px;">Calidad de la Gestión</h3>
-                                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">6 actividades prácticas enfocadas en escucha activa, indagación, empatía, objeciones y cierre.</p>
+                                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 18px;">7 actividades prácticas enfocadas en escucha activa, indagación, empatía, objeciones, herramientas y cierre.</p>
                                 <button class="btn-galicia" style="background: linear-gradient(135deg, #E96151 0%, #C53030 100%);">Ingresar al Módulo ➡️</button>
                             </div>
 
@@ -1125,6 +1186,27 @@
                             <div id="feedback-act5-container" class="feedback-card" style="display:none;">
                                 <h4>💡 Resultado de Actividad 5: ¿Qué me falta preguntar?</h4>
                                 <div id="feedback-act5-content" style="font-size: 14px; color: var(--text-main); line-height: 1.6;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACTIVIDAD 6: ¿QUÉ HERRAMIENTA OFRECERÍAS? (CALIDAD) -->
+                    <div id="sec-activity-6" class="section-view" style="display: none;">
+                        <div class="card-container">
+                            <button class="btn-galicia" style="width: auto; padding: 8px 16px; margin-bottom: 15px; background:transparent; color:var(--text-main); border:1px solid var(--border-color); box-shadow:none;" onclick="abrirCategoria('gestion')">⬅️ Volver a Actividades</button>
+                            <h2>🛠️ Actividad 6: ¿Qué herramienta ofrecerías?</h2>
+                            <p style="font-style:italic; color:var(--text-muted); margin: 10px 0 20px 0; font-size:13px;"><b>Consigna:</b> Analizá cada situación y seleccioná la herramienta correcta en formato multiple choice. El <b>Fundamento</b> se habilita luego de responder. Si respondés mal, no podés cambiar la selección y pasás directamente a la siguiente pregunta.</p>
+
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:#FFF3EB; border:1px solid #FFD0B5; padding:12px 18px; border-radius:12px; margin-bottom:20px; font-size:13px; font-weight:700; color:var(--galicia-orange-dark);">
+                                <span>📌 Caso actual: <span id="act6-progreso-txt">1 / 7</span></span>
+                                <span>✅ Aciertos: <span id="act6-aciertos-txt">0</span></span>
+                            </div>
+
+                            <div id="act6-casos-container"></div>
+
+                            <div id="feedback-act6-container" class="feedback-card" style="display:none;">
+                                <h4>💡 Resultado de Actividad 6: ¿Qué herramienta ofrecerías?</h4>
+                                <div id="feedback-act6-content" style="font-size: 14px; color: var(--text-main); line-height: 1.6;"></div>
                             </div>
                         </div>
                     </div>
@@ -1378,7 +1460,7 @@
                                     <div class="precision-bar-container">
                                         <div class="precision-info">
                                             <span>🎧 Calidad de la Gestión</span>
-                                            <span id="stat-cat-gestion">0 / 6</span>
+                                            <span id="stat-cat-gestion">0 / 7</span>
                                         </div>
                                         <div class="precision-bar-bg">
                                             <div class="precision-bar-fill" id="bar-cat-gestion" style="width: 0%; background: #E96151;"></div>
@@ -1654,6 +1736,89 @@
                     { texto: "2- ¿Qué beneficios/consecuencias se marcarían para convencer al cliente de que el plan conviene?", hint: "Mencionar puntos" },
                     { texto: "3- ¿Qué pasaría si no llegamos a un acuerdo?", hint: "Mencionar consecuencias" }
                 ]
+            }
+        ];
+
+        const casosActividad6 = [
+            {
+                titulo: "Caso 1. El cliente con capacidad de pago inmediata",
+                situacion: "Un cliente presenta una deuda en tarjetas Visa y Mastercard. Durante la conversación comenta que actualmente trabaja en relación de dependencia, tiene ingresos estables y que este mes va a recibir un ingreso extraordinario. Manifiesta que podría destinar una parte de ese dinero a regularizar su situación, aunque no está seguro de poder cancelar la totalidad de la deuda vencida.",
+                consigna: "¿Qué herramienta evaluarías ofrecerle?",
+                opciones: [
+                    { texto: "PROMESA DE PAGO UNA TARJETA", correcta: false },
+                    { texto: "PLAN V/M", correcta: true },
+                    { texto: "REFINANCIACIÓN", correcta: false },
+                    { texto: "PAGO PARCIAL", correcta: false }
+                ],
+                fundamento: "Ya que el cliente posee un ingreso fijo, pero no llega a cancelar los mínimos, conviene evaluar la alternativa prioritaria de plan."
+            },
+            {
+                titulo: "Caso 2. El cliente con dificultades económicas sostenidas",
+                situacion: "Un cliente presenta deuda en tarjeta de crédito Amex con 63 días de mora y préstamo personal con 15 días de mora. Comenta que hace varios meses perdió su empleo y actualmente realiza trabajos ocasionales, por lo que sus ingresos son variables. Manifiesta que quiere regularizar su situación, pero no puede comprometerse con un pago elevado todos los meses.",
+                consigna: "¿Qué herramienta evaluarías ofrecerle?",
+                opciones: [
+                    { texto: "PROMESA POR MÍNIMO DE AMEX", correcta: false },
+                    { texto: "PLAN V EN AMEX + PROMESA POR PRÉSTAMO", correcta: false },
+                    { texto: "REFINANCIACIÓN", correcta: true },
+                    { texto: "NADA, TIPIFICO DESEMPLEADO", correcta: false }
+                ],
+                fundamento: "Como el cliente no tiene un ingreso fijo y estable, pero sí mensualmente puede destinar montos a la deuda, conviene evaluar la alternativa que dé de baja los productos activos y los cuotifique en montos accesibles."
+            },
+            {
+                titulo: "Caso 3. El cliente que necesita reorganizar su deuda",
+                situacion: "Un cliente presenta deuda en tarjeta de crédito Visa con 5 días de mora. Actualmente trabaja en relación de dependencia, tiene ingresos estables y manifiesta que podría afrontar una cuota mensual, pero no cuenta con dinero suficiente para cancelar el total de la deuda. Comenta que necesita una alternativa que le permita organizar sus pagos y evitar que la deuda continúe creciendo.",
+                consigna: "¿Qué herramienta evaluarías ofrecerle?",
+                opciones: [
+                    { texto: "REFINANCIACIÓN", correcta: false },
+                    { texto: "PLAN V", correcta: true },
+                    { texto: "PROMESA DE PAGO MÍNIMOS + DERIVACIÓN A PLAN V SALDOS", correcta: false }
+                ],
+                fundamento: "Ya que el cliente requiere reorganizar los montos de las tarjetas y posee ingresos estables, por los días de mora conviene analizar la alternativa de Plan V."
+            },
+            {
+                titulo: "Caso 4. El cliente sin alternativa de plan",
+                situacion: "Un cliente presenta un nivel de deuda elevado, correspondiente a un plan de refinanciación. Tiene 92 días de mora, es jubilado y manifiesta que la suma de deudas que posee en otros bancos le dificulta mantener los pagos al día. Comenta que necesita una alternativa que le permita reorganizar nuevamente los pagos.",
+                consigna: "¿Qué herramienta evaluarías ofrecerle?",
+                opciones: [
+                    { texto: "REFI DE REFI.", correcta: false },
+                    { texto: "PROMESA POR LA CUOTA MÁS VENCIDA (como mínimo).", correcta: true },
+                    { texto: "PROMESA POR LO QUE EL CLIENTE PUEDE DESTINAR.", correcta: false }
+                ],
+                fundamento: "Como el cliente posee un plan de refinanciación activo, es conveniente comenzar a solicitar montos significativos enfocando en que el cliente cubra cuotas y reste días de mora."
+            },
+            {
+                titulo: "Caso 5. El cliente que puede realizar un pago parcial",
+                situacion: "Un cliente presenta deuda en tarjeta de crédito y manifiesta que actualmente se encuentra trabajando, pero tuvo una reducción de sus ingresos durante los últimos meses. Comenta que no puede cancelar el total de la deuda, aunque cuenta con algunos ahorros y va a realizar un pago parcial.",
+                consigna: "¿Qué herramienta evaluarías ofrecerle?",
+                opciones: [
+                    { texto: "PROMESA DE PAGO POR MONTO CLIENTE", correcta: false },
+                    { texto: "REFINANCIACIÓN", correcta: false },
+                    { texto: "PLAN V", correcta: true }
+                ],
+                fundamento: "Ya que el cliente posee ingresos fijos, por más que pueda realizar un pago en los próximos días, conviene evaluar una alternativa que cancele la totalidad de la deuda."
+            },
+            {
+                titulo: "Caso 6. El cliente con ingresos variables",
+                situacion: "Un cliente presenta deuda en tarjeta de crédito y préstamo personal, lleva 80 días de mora. Trabaja de manera independiente y sus ingresos dependen de la cantidad de trabajos que consigue durante el mes. Manifiesta que algunos meses puede afrontar pagos elevados, pero otros tiene dificultades para cubrir incluso sus gastos habituales. Quiere regularizar su deuda, aunque no tiene una fecha de pago para cancelar todo.",
+                consigna: "¿Qué herramienta evaluarías ofrecerle?",
+                opciones: [
+                    { texto: "PROMESA POR PRODUCTO CAUSANTE", correcta: false },
+                    { texto: "PROMESA POR MONTO CLIENTE", correcta: false },
+                    { texto: "PLAN V + PROMESA DE PAGO", correcta: false },
+                    { texto: "REFINANCIACIÓN", correcta: true }
+                ],
+                fundamento: "Tras tantos días de mora, conviene ofrecer un plan de pagos que permita prever los pagos de los próximos meses, sin riesgo de incrementar montos por más consumos."
+            },
+            {
+                titulo: "Caso 7. El cliente que necesita cancelar su deuda total",
+                situacion: "Un cliente presenta deuda en diferentes productos en mora incluyendo refinanciación UVA. Actualmente tiene ingresos estables y manifiesta que quiere resolver toda la deuda de la cuenta, ya que tiene un ingreso grande próximo a cobrar. Comenta que el próximo mes podría cancelar todo y solicita el monto de la liquidación de todos los productos.",
+                consigna: "¿Qué herramienta evaluarías ofrecerle?",
+                opciones: [
+                    { texto: "PROMESA DE PAGO POR EL TOTAL DE LA LIQUIDACIÓN", correcta: false },
+                    { texto: "REFINANCIACIÓN PARA CONGELAR SALDOS Y PRECANCELE", correcta: false },
+                    { texto: "PROMESA DE PAGO POR LA DEUDA VENCIDA ACTUAL Y EL PRÓXIMO MES CANCELA TODO.", correcta: true }
+                ],
+                fundamento: "Como no podemos aguardar al próximo mes para que cancele todos los montos, conviene solicitar la cancelación de la deuda vencida actual y, cuando disponga del dinero que aguarda, cancele el restante."
             }
         ];
 
@@ -2248,6 +2413,12 @@
         let aciertosTotalesPasoAPaso = 0;
         let planillaDetalleGuardado = [];
 
+        let casosAct6Barajados = [];
+        let indiceCasoAct6Actual = 0;
+        let aciertosAct6 = 0;
+        let respuestasAct6Usuario = [];
+        let actividad6Finalizada = false;
+
         let startTimeSemaforo = null;
         let historialSemaforoRegistros = [];
 
@@ -2518,6 +2689,8 @@
                 `).join('');
             }
 
+            inicializarActividad6();
+
             const procTipifContainer = document.getElementById('proc-tipif-form-container');
             procTipifContainer.innerHTML = tipificacionesPreguntasAct4.map((pregunta, idx) => `
                 <div class="activity-item">
@@ -2591,6 +2764,211 @@
                     <span id="feedback_m_${idx}" class="feedback-icon" style="display:none;"></span>
                 </div>
             `).join('');
+        }
+
+        function inicializarActividad6() {
+            casosAct6Barajados = casosActividad6.map((caso, cIdx) => {
+                let opcionesBarajadas = [...caso.opciones].sort(() => Math.random() - 0.5);
+                return {
+                    ...caso,
+                    originalIdx: cIdx,
+                    opcionesBarajadas: opcionesBarajadas
+                };
+            });
+            indiceCasoAct6Actual = 0;
+            aciertosAct6 = 0;
+            respuestasAct6Usuario = [];
+            actividad6Finalizada = false;
+
+            const fbCont = document.getElementById('feedback-act6-container');
+            if (fbCont) fbCont.style.display = 'none';
+
+            renderizarTarjetasActividad6();
+            actualizarBarraActividad6();
+        }
+
+        function actualizarBarraActividad6() {
+            const progEl = document.getElementById('act6-progreso-txt');
+            const aciEl = document.getElementById('act6-aciertos-txt');
+            if (progEl) {
+                let actualMostrado = Math.min(indiceCasoAct6Actual + 1, casosAct6Barajados.length);
+                progEl.innerText = `${actualMostrado} / ${casosAct6Barajados.length}`;
+            }
+            if (aciEl) {
+                aciEl.innerText = aciertosAct6;
+            }
+        }
+
+        function renderizarTarjetasActividad6() {
+            const cont = document.getElementById('act6-casos-container');
+            if (!cont) return;
+
+            cont.innerHTML = casosAct6Barajados.map((caso, idx) => {
+                let estado = respuestasAct6Usuario[idx];
+                let estaRespondido = Boolean(estado);
+                let esActual = (!estaRespondido && idx === indiceCasoAct6Actual && !actividad6Finalizada);
+                let visible = estaRespondido || esActual;
+
+                if (!visible) return "";
+
+                let opcionesHtml = caso.opcionesBarajadas.map((opt, oIdx) => {
+                    let clases = ["step-option-card"];
+                    let prefijo = "";
+                    if (estaRespondido) {
+                        clases.push("locked-option");
+                        if (oIdx === estado.optIdx) {
+                            if (opt.correcta) {
+                                clases.push("selected-correct");
+                                prefijo = "✅ ";
+                            } else {
+                                clases.push("selected-incorrect");
+                                prefijo = "❌ ";
+                            }
+                        } else if (opt.correcta) {
+                            clases.push("selected-correct");
+                            prefijo = "✔ ";
+                        }
+                    }
+                    let clickAttr = estaRespondido ? "" : `onclick="seleccionarOpcionAct6(${idx}, ${oIdx})"`;
+                    return `
+                        <div class="${clases.join(" ")}" id="act6_opt_${idx}_${oIdx}" ${clickAttr}>
+                            ${prefijo}${opt.texto}
+                        </div>
+                    `;
+                }).join('');
+
+                let fundamentoHtml = "";
+                if (estaRespondido) {
+                    let claseFund = estado.correcta ? "tool-fundamento-ok" : "tool-fundamento-err";
+                    let encabezadoFund = estado.correcta
+                        ? "✅ <b>¡Respuesta correcta! Fundamento:</b>"
+                        : "❌ <b>Respuesta incorrecta (selección bloqueada). Fundamento:</b>";
+                    let botonSiguienteHtml = "";
+                    if (estado.correcta && idx + 1 < casosAct6Barajados.length && !actividad6Finalizada) {
+                        botonSiguienteHtml = `
+                            <button type="button" class="btn-galicia" style="margin-top: 14px;" onclick="avanzarSiguienteCasoAct6()">
+                                ➡️ Siguiente Caso
+                            </button>
+                        `;
+                    }
+                    fundamentoHtml = `
+                        <div class="tool-fundamento-box ${claseFund}">
+                            <div>${encabezadoFund} ${caso.fundamento}</div>
+                            ${botonSiguienteHtml}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="tool-case-card ${esActual ? 'active-case' : ''}" id="act6_card_${idx}">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                            <h3 style="color:var(--galicia-orange); font-size:17px;">${caso.titulo}</h3>
+                            <span style="font-size:12px; font-weight:700; color:var(--text-muted); background:var(--bg-light); padding:4px 10px; border-radius:999px; border:1px solid var(--border-color);">
+                                Pregunta ${idx + 1} de ${casosAct6Barajados.length}
+                            </span>
+                        </div>
+                        <div class="tool-case-situation">
+                            <b>Situación:</b> ${caso.situacion}
+                        </div>
+                        <p style="font-weight:700; font-size:14px; color:var(--text-main); margin-bottom:12px;">
+                            🎯 ${caso.consigna}
+                        </p>
+                        <div>${opcionesHtml}</div>
+                        ${fundamentoHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function seleccionarOpcionAct6(casoIdx, optIdx) {
+            if (respuestasAct6Usuario[casoIdx] || casoIdx !== indiceCasoAct6Actual || actividad6Finalizada) {
+                return;
+            }
+
+            let caso = casosAct6Barajados[casoIdx];
+            let optElegida = caso.opcionesBarajadas[optIdx];
+            let esCorrecta = Boolean(optElegida.correcta);
+
+            if (esCorrecta) {
+                aciertosAct6++;
+            }
+
+            respuestasAct6Usuario[casoIdx] = {
+                titulo: caso.titulo,
+                consigna: caso.consigna,
+                optIdx: optIdx,
+                seleccionado: optElegida.texto,
+                correcta: esCorrecta,
+                fundamento: caso.fundamento
+            };
+
+            actualizarBarraActividad6();
+            renderizarTarjetasActividad6();
+
+            if (!esCorrecta) {
+                if (casoIdx + 1 < casosAct6Barajados.length) {
+                    setTimeout(() => {
+                        indiceCasoAct6Actual = casoIdx + 1;
+                        actualizarBarraActividad6();
+                        renderizarTarjetasActividad6();
+                        const nextCard = document.getElementById(`act6_card_${indiceCasoAct6Actual}`);
+                        if (nextCard) nextCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 1100);
+                } else {
+                    setTimeout(() => {
+                        finalizarActividad6();
+                    }, 900);
+                }
+            }
+        }
+
+        function avanzarSiguienteCasoAct6() {
+            if (indiceCasoAct6Actual + 1 < casosAct6Barajados.length) {
+                indiceCasoAct6Actual++;
+                actualizarBarraActividad6();
+                renderizarTarjetasActividad6();
+                const nextCard = document.getElementById(`act6_card_${indiceCasoAct6Actual}`);
+                if (nextCard) nextCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                finalizarActividad6();
+            }
+        }
+
+        function finalizarActividad6() {
+            if (actividad6Finalizada) return;
+            actividad6Finalizada = true;
+
+            let totalCasos = casosAct6Barajados.length;
+            let puntaje = Math.round((aciertosAct6 / totalCasos) * 100);
+
+            let detalleTexto = "";
+            respuestasAct6Usuario.forEach((r, idx) => {
+                if (!r) {
+                    let c = casosAct6Barajados[idx];
+                    detalleTexto += `• ${c.titulo}: Sin responder (Incorrecto)\n`;
+                } else {
+                    let estadoTxt = r.correcta ? "Correcto" : "Incorrecto";
+                    detalleTexto += `• ${r.titulo}: Selección -> "${r.seleccionado}" (${estadoTxt}) | Fundamento: ${r.fundamento}\n`;
+                }
+            });
+
+            registrarResultado("Calidad - Actividad 6: ¿Qué herramienta ofrecerías?", puntaje, detalleTexto);
+
+            renderizarTarjetasActividad6();
+
+            const fbCont = document.getElementById('feedback-act6-container');
+            const fbContent = document.getElementById('feedback-act6-content');
+            if (fbContent && fbCont) {
+                fbContent.innerHTML = `
+                    <p>🎉 <b>¡Actividad 6 completada!</b> Respondiste los <b>${totalCasos}</b> casos.</p>
+                    <p style="margin-top: 8px;">• <b>Aciertos:</b> ${aciertosAct6} / ${totalCasos}</p>
+                    <p style="margin-top: 6px;">• <b>Puntaje Final:</b> <b>${puntaje} / 100 pts</b></p>
+                `;
+                fbCont.style.display = 'block';
+                fbCont.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            alert(`🎉 Actividad 6 finalizada. Puntaje: ${puntaje}/100 pts.`);
         }
 
         let usuarioActual = "";
@@ -2704,6 +3082,13 @@
                         <div class="activity-card-inner" onclick="reiniciarFormulariosUI(); abrirSeccionUnica('sec-activity-5', '❓ Actividad 5: ¿Qué me falta preguntar?')">
                             <div class="card-title" style="color: #E96151; font-size: 20px;">❓ Actividad 5: ¿Qué me falta preguntar?</div>
                             <div class="card-desc" style="color: var(--text-main);">Análisis de casos con información inicial limitada para detectar qué preguntas faltan antes de ofrecer una propuesta.</div>
+                        </div>
+                        <div class="activity-status-badge"><span>Estado:</span><span class="status-pill status-pending">Disponible</span></div>
+                    </div>
+                    <div class="activity-card-wrapper">
+                        <div class="activity-card-inner" onclick="inicializarActividad6(); abrirSeccionUnica('sec-activity-6', '🛠️ Actividad 6: ¿Qué herramienta ofrecerías?')">
+                            <div class="card-title" style="color: #E96151; font-size: 20px;">🛠️ Actividad 6: ¿Qué herramienta ofrecerías?</div>
+                            <div class="card-desc" style="color: var(--text-main);">Tarjetas multiple choice de casos reales para elegir la herramienta adecuada y conocer su fundamento.</div>
                         </div>
                         <div class="activity-status-badge"><span>Estado:</span><span class="status-pill status-pending">Disponible</span></div>
                     </div>
@@ -2979,16 +3364,16 @@
         function actualizarProgresosDashboard() {
             let regsAsesor = registrosGlobales.filter(r => r.asesor === usuarioActual);
 
-            let gestionComp = Math.min(regsAsesor.filter(r => r.actividad.includes("Auditá") || r.actividad.includes("responderías") || r.actividad.includes("camino") || r.actividad.includes("Objeciones") || r.actividad.includes("falta preguntar") || r.actividad.includes("Semáforo")).length, 6);
+            let gestionComp = Math.min(regsAsesor.filter(r => r.actividad.includes("Auditá") || r.actividad.includes("responderías") || r.actividad.includes("camino") || r.actividad.includes("Objeciones") || r.actividad.includes("falta preguntar") || r.actividad.includes("herramienta ofrecerías") || r.actividad.includes("Semáforo")).length, 7);
             let procComp = Math.min(regsAsesor.filter(r => r.actividad.includes("Herramientas de cobranza") || r.actividad.includes("Validación de Identidad") || r.actividad.includes("Planes de Pago (Paso a Paso)") || r.actividad.includes("Tipificaciones")).length, 4);
             let sysComp = Math.min(regsAsesor.filter(r => r.actividad.includes("Investigá") || r.actividad.includes("Planes de pago")).length, 2);
 
-            let pctGestion = Math.round((gestionComp / 6) * 100);
+            let pctGestion = Math.round((gestionComp / 7) * 100);
             let pctProc = Math.round((procComp / 4) * 100);
             let pctSys = Math.round((sysComp / 2) * 100);
 
             document.getElementById('val-gestion-txt').innerText = `${pctGestion}%`;
-            document.getElementById('val-gestion-det').innerText = `${gestionComp} / 6 Actividades`;
+            document.getElementById('val-gestion-det').innerText = `${gestionComp} / 7 Actividades`;
             document.getElementById('bar-gestion').style.width = `${pctGestion}%`;
 
             document.getElementById('val-proc-txt').innerText = `${pctProc}%`;
@@ -3521,7 +3906,7 @@
             if(filtrados.length === 0) {
                 document.getElementById('kpi-promedio').innerText = "0 pts";
                 document.getElementById('kpi-estado').innerText = "Sin datos";
-                document.getElementById('stat-cat-gestion').innerText = "0 / 6";
+                document.getElementById('stat-cat-gestion').innerText = "0 / 7";
                 document.getElementById('stat-cat-proc').innerText = "0 / 4";
                 document.getElementById('stat-cat-sistemas').innerText = "0 / 2";
                 document.getElementById('chart-precision-list').innerHTML = `<p style="font-size:13px; color:var(--text-muted);">Sin datos registrados.</p>`;
@@ -3543,12 +3928,12 @@
                 document.getElementById('kpi-estado').innerText = "⏳ EN REVISIÓN";
             }
 
-            let gestionCount = Math.min(filtrados.filter(r => r.actividad.includes("Auditá") || r.actividad.includes("responderías") || r.actividad.includes("camino") || r.actividad.includes("Objeciones") || r.actividad.includes("falta preguntar") || r.actividad.includes("Semáforo")).length, 6);
+            let gestionCount = Math.min(filtrados.filter(r => r.actividad.includes("Auditá") || r.actividad.includes("responderías") || r.actividad.includes("camino") || r.actividad.includes("Objeciones") || r.actividad.includes("falta preguntar") || r.actividad.includes("herramienta ofrecerías") || r.actividad.includes("Semáforo")).length, 7);
             let procCount = Math.min(filtrados.filter(r => r.actividad.includes("Herramientas de cobranza") || r.actividad.includes("Validación de Identidad") || r.actividad.includes("Planes de Pago (Paso a Paso)") || r.actividad.includes("Tipificaciones")).length, 4);
             let sysCount = Math.min(filtrados.filter(r => r.actividad.includes("Investigá") || r.actividad.includes("Planes de pago")).length, 2);
 
-            document.getElementById('stat-cat-gestion').innerText = `${gestionCount} / 6`;
-            document.getElementById('bar-cat-gestion').style.width = `${Math.min((gestionCount/6)*100, 100)}%`;
+            document.getElementById('stat-cat-gestion').innerText = `${gestionCount} / 7`;
+            document.getElementById('bar-cat-gestion').style.width = `${Math.min((gestionCount/7)*100, 100)}%`;
 
             document.getElementById('stat-cat-proc').innerText = `${procCount} / 4`;
             document.getElementById('bar-cat-proc').style.width = `${Math.min((procCount/4)*100, 100)}%`;
@@ -3557,7 +3942,7 @@
             document.getElementById('bar-cat-sistemas').style.width = `${Math.min((sysCount/2)*100, 100)}%`;
 
             const listadoActividades = [
-                "Auditá la gestión", "Actividad 2: ¿Qué responderías?", "Elegí el camino correcto", "Creación de Speech para Objeciones", "Actividad 5: ¿Qué me falta preguntar?", "Semáforo de Gestión", "Caso 1", "Caso 2", "Caso 3",
+                "Auditá la gestión", "Actividad 2: ¿Qué responderías?", "Elegí el camino correcto", "Creación de Speech para Objeciones", "Actividad 5: ¿Qué me falta preguntar?", "Actividad 6: ¿Qué herramienta ofrecerías?", "Semáforo de Gestión", "Caso 1", "Caso 2", "Caso 3",
                 "Herramientas de cobranza", "Validación de Identidad", "Planes de Pago (Paso a Paso)", "Tipificaciones y procedimientos", "Investigá al cliente", "Planes de pago"
             ];
 
