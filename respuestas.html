@@ -646,7 +646,7 @@
 
             poblarSelectActividades('sistemas', ["Investigá al cliente", "Planes de pago"]);
             poblarSelectActividades('proc', ["Herramientas de cobranza", "Validación de Identidad", "Planes de Pago (Paso a Paso)", "Tipificaciones"]);
-            poblarSelectActividades('gestion', ["Auditá la gestión", "responderías", "camino", "Caso", "Objeciones", "falta preguntar", "Semáforo"]);
+            poblarSelectActividades('gestion', ["Auditá la gestión", "responderías", "camino", "Caso", "Objeciones", "falta preguntar", "herramienta ofrecerías", "Semáforo"]);
 
             renderizarResumenGeneral();
             renderizarVisualCategoria('sistemas');
@@ -889,7 +889,7 @@
 
         function renderizarVisualCategoria(cat) {
             let keywords = cat === 'sistemas' ? ["Investigá al cliente", "Planes de pago"] :
-                           (cat === 'proc' ? ["Herramientas de cobranza", "Validación de Identidad", "Planes de Pago (Paso a Paso)", "Tipificaciones"] : ["Auditá la gestión", "responderías", "camino", "Caso", "Objeciones", "falta preguntar", "Semáforo"]);
+                           (cat === 'proc' ? ["Herramientas de cobranza", "Validación de Identidad", "Planes de Pago (Paso a Paso)", "Tipificaciones"] : ["Auditá la gestión", "responderías", "camino", "Caso", "Objeciones", "falta preguntar", "herramienta ofrecerías", "Semáforo"]);
 
             let selActElem = document.getElementById(`sel-act-${cat}`);
             let selAsesorElem = document.getElementById(`sel-asesor-${cat}`);
@@ -975,6 +975,34 @@
                         `;
                     }
                     contenidoHtml += `</tbody></table></div>`;
+
+                } else if(r.actividad.includes("herramienta ofrecerías")) {
+                    contenidoHtml = `<div style="display:flex; flex-direction:column; gap:12px;">`;
+                    lineas.forEach(linea => {
+                        let textoLimpio = linea.replace(/^•\s*/, '').trim();
+                        let esCorrecto = !/\(Incorrecto\)/i.test(textoLimpio);
+                        let rowClass = esCorrecto ? "item-row-correct" : "item-row-incorrect";
+                        let icono = esCorrecto ? "✅" : "❌";
+
+                        let partesFund = textoLimpio.split(/\s*\|\s*Fundamento:\s*/i);
+                        let partePrincipal = partesFund[0];
+                        let fundamentoTxt = partesFund[1] ? partesFund[1].trim() : "";
+
+                        let partesCaso = partePrincipal.split(/:\s*Selección\s*->\s*/i);
+                        let casoTitulo = partesCaso[0] ? partesCaso[0].trim() : partePrincipal;
+                        let seleccionInfo = partesCaso[1] ? partesCaso[1].trim() : "";
+
+                        contenidoHtml += `
+                            <div class="item-row-visual ${rowClass}">
+                                <div class="item-row-header">
+                                    <span>${icono} ${casoTitulo}</span>
+                                </div>
+                                ${seleccionInfo ? `<div style="font-size:13px; font-weight:600; color:var(--text-main);">🛠️ Selección: ${seleccionInfo}</div>` : ''}
+                                ${fundamentoTxt ? `<div class="obs-box">💡 <b>Fundamento:</b> ${fundamentoTxt}</div>` : ''}
+                            </div>
+                        `;
+                    });
+                    contenidoHtml += `</div>`;
 
                 } else if(r.actividad.includes("Auditá")) {
                     let actLower = r.actividad.toLowerCase();
