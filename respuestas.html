@@ -204,7 +204,7 @@
             margin-top: 6px; 
         }
 
-        /* NUEVO DISEÑO: GRÁFICO CIRCULAR MODERNO (GAUGE CARDS) */
+        /* GRÁFICO CIRCULAR MODERNO (GAUGE CARDS) */
         .analytics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -988,16 +988,29 @@
                         let partePrincipal = partesFund[0];
                         let fundamentoTxt = partesFund[1] ? partesFund[1].trim() : "";
 
-                        let partesCaso = partePrincipal.split(/:\s*Selección\s*->\s*/i);
-                        let casoTitulo = partesCaso[0] ? partesCaso[0].trim() : partePrincipal;
-                        let seleccionInfo = partesCaso[1] ? partesCaso[1].trim() : "";
+                        let partesSel = partePrincipal.split(/\s*(?:\|\s*)?Selección\s*->\s*/i);
+                        let cabeceraCaso = partesSel[0] ? partesSel[0].trim() : partePrincipal;
+                        let seleccionInfo = partesSel[1] ? partesSel[1].trim() : "";
+
+                        let casoTitulo = cabeceraCaso;
+                        let consignaTxt = "";
+                        if (!seleccionInfo && cabeceraCaso.includes(":")) {
+                            let idxDosPuntos = cabeceraCaso.indexOf(":");
+                            casoTitulo = cabeceraCaso.slice(0, idxDosPuntos).trim();
+                            seleccionInfo = cabeceraCaso.slice(idxDosPuntos + 1).trim();
+                        } else if (cabeceraCaso.includes(":")) {
+                            let idxDosPuntos = cabeceraCaso.indexOf(":");
+                            casoTitulo = cabeceraCaso.slice(0, idxDosPuntos).trim();
+                            consignaTxt = cabeceraCaso.slice(idxDosPuntos + 1).trim();
+                        }
 
                         contenidoHtml += `
                             <div class="item-row-visual ${rowClass}">
                                 <div class="item-row-header">
                                     <span>${icono} ${casoTitulo}</span>
                                 </div>
-                                ${seleccionInfo ? `<div style="font-size:13px; font-weight:600; color:var(--text-main);">🛠️ Selección: ${seleccionInfo}</div>` : ''}
+                                ${consignaTxt ? `<div style="font-size:12.5px; color:var(--text-muted); font-weight:600;">🎯 ${consignaTxt}</div>` : ''}
+                                ${seleccionInfo ? `<div style="font-size:13px; font-weight:700; color:var(--text-main);">🛠️ Selección: ${seleccionInfo}</div>` : ''}
                                 ${fundamentoTxt ? `<div class="obs-box">💡 <b>Fundamento:</b> ${fundamentoTxt}</div>` : ''}
                             </div>
                         `;
