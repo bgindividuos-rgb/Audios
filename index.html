@@ -2844,10 +2844,12 @@
                         ? "✅ <b>¡Respuesta correcta! Fundamento:</b>"
                         : "❌ <b>Respuesta incorrecta (selección bloqueada). Fundamento:</b>";
                     let botonSiguienteHtml = "";
-                    if (estado.correcta && idx + 1 < casosAct6Barajados.length && !actividad6Finalizada) {
+                    if (estado.correcta && !actividad6Finalizada) {
+                        let esUltimoCaso = (idx + 1 >= casosAct6Barajados.length);
+                        let textoBtn = esUltimoCaso ? "🎯 Finalizar y Enviar Resultados" : "➡️ Siguiente Caso";
                         botonSiguienteHtml = `
                             <button type="button" class="btn-galicia" style="margin-top: 14px;" onclick="avanzarSiguienteCasoAct6()">
-                                ➡️ Siguiente Caso
+                                ${textoBtn}
                             </button>
                         `;
                     }
